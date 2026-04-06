@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_trainer_dashboard_menu" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[@id='portal_common_category']" position="inside">
+            
+            <style>
+                .academy-portal-card {
+                    background: #ffffff !important;
+                    padding: 22px 28px !important;
+                    border-radius: 12px !important;
+                    text-decoration: none !important;
+                    transition: all 0.25s ease-in-out;
+                    display: flex !important;
+                    align-items: center;
+                    width: 100%;
+                    border: 1px solid transparent !important;
+                    margin-bottom: 1.5rem !important;
+                }
+
+                .academy-portal-card:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 10px 20px rgba(220, 53, 69, 0.08) !important;
+                    border-color: rgba(220, 53, 69, 0.2) !important;
+                }
+
+                .card-icon-wrap {
+                    width: 50px;
+                    min-width: 50px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                }
+
+                .academy-card-title {
+                    font-weight: 700 !important;
+                    color: #1e293b !important;
+                    font-size: 1.1rem;
+                    margin-bottom: 2px !important;
+                }
+
+                .academy-card-text {
+                    font-size: 0.92rem;
+                    color: #64748b !important;
+                }
+
+                .text-red-academy {
+                    color: #dc3545 !important;
+                }
+            </style>
+
+            <t t-if="request.session.uid and request.env['hr.employee'].sudo().search([
+                ('user_id', '=', request.env.user.id),
+                ('is_trainer', '=', True)
+            ], limit=1)">
+
+                <div class="o_portal_index_card col-md-6 order-2">
+                    <a href="/trainer/dashboard" class="academy-portal-card shadow-sm border-0">
+                        <div class="card-icon-wrap">
+                            <i class="fa fa-chalkboard-teacher text-red-academy" style="font-size: 28px;"/>
+                        </div>
+                        
+                        <div class="card-content flex-grow-1 ms-4 text-start">
+                            <h5 class="academy-card-title">Trainer Dashboard</h5>
+                            <p class="academy-card-text mb-0">View your batches, sessions &amp; students</p>
+                        </div>
+
+                        <div class="card-arrow ms-3">
+                            <i class="fa fa-chevron-right" style="color: #dc3545; font-size: 1rem;"/>
+                        </div>
+                    </a>
+                </div>
+
+            </t>
+        </xpath>
+    </template>
+</odoo>

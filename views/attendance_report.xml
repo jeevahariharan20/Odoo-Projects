@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_lms_attendance_report_list" model="ir.ui.view">
+        <field name="name">lms.attendance.report.list</field>
+        <field name="model">lms.attendance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="batch_id"/>
+                <field name="student_id"/>
+                <field name="session_id"/>
+                <field name="status"/>
+                <field name="check_in_time"/>
+                <field name="marked_by_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_lms_attendance_report_graph" model="ir.ui.view">
+        <field name="name">lms.attendance.report.graph</field>
+        <field name="model">lms.attendance</field>
+        <field name="arch" type="xml">
+            <graph string="Attendance Analysis" type="bar">
+                <field name="student_id" type="row"/>
+                <field name="id" type="measure"/>
+                <field name="status" type="col"/>
+            </graph>
+        </field>
+    </record>
+
+</odoo>

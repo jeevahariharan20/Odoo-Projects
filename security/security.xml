@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="group_lms_admin" model="res.groups">
+        <field name="name">LMS Administrator</field>
+        <field name="category_id" ref="base.module_category_education"/>
+    </record>
+
+    <record id="group_lms_trainer" model="res.groups">
+        <field name="name">LMS Trainer</field>
+        <field name="category_id" ref="base.module_category_education"/>
+    </record>
+
+    <record id="group_lms_trainer_portal" model="res.groups">
+        <field name="name">LMS Trainer Portal</field>
+        <field name="category_id" ref="base.module_category_education"/>
+    </record>
+
+</odoo>

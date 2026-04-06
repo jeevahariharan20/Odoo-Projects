@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="academy_portal_red_theme" inherit_id="portal.portal_layout" name="Msubbu Academy Dashboard">
+        <xpath expr="//div[hasclass('o_portal_wrap')]" position="replace">
+            <div class="o_portal_wrap academy-portal-bg">
+                <div class="container academy-main-wrapper pt-5 pb-5">
+                    
+                    <div class="academy-portal-header text-center mb-5">
+                        <h2 class="welcome-text">My <span class="text-red">Account</span></h2>
+                        <div class="red-bar mx-auto"></div>
+                        <p class="subtitle">Welcome back! Manage your training &amp; account.</p>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <t t-out="0"/>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-5">
+                        <a href="/my/account" class="academy-profile-btn">
+                            <i class="fa fa-pencil me-2"/>Update Profile Information
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="academy_portal_entries" inherit_id="portal.portal_docs_entry">
+        <xpath expr="//a" position="replace">
+            <a t-att-href="url" class="academy-portal-card shadow-sm border-0 mb-3">
+                <div class="card-icon-wrap">
+                    <t t-if="icon">
+                        <img t-att-src="icon" alt="icon" class="academy-card-img" style="width: 45px;"/>
+                    </t>
+                    <t t-else="">
+                        <i class="fa fa-graduation-cap academy-card-fa" style="font-size: 30px; color: #dc3545;"/>
+                    </t>
+                </div>
+                <div class="card-content flex-grow-1 ms-3">
+                    <h5 class="academy-card-title mb-1" t-esc="title" style="font-weight: 700; color: #2c3e50;"/>
+                    <p class="academy-card-text text-muted mb-0" t-esc="text" style="font-size: 0.9rem;"/>
+                </div>
+                <div class="card-arrow">
+                    <i class="fa fa-chevron-right" style="color: #dc3545;"/>
+                </div>
+            </a>
+        </xpath>
+    </template>
+</odoo>

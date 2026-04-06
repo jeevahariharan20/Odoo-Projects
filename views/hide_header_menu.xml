@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="custom_header_layout" inherit_id="website.layout">
+        <xpath expr="//header" position="replace">
+            <header id="top" class="o_header_standard o_top_fixed_element">
+                <style>
+                    .custom-nav .nav-link {
+                        color: #dc3545 !important;
+                        font-weight: 600;
+                        transition: opacity 0.2s ease;
+                    }
+                    .custom-nav .nav-link:hover {
+                        opacity: 0.8;
+                    }
+
+                 
+                    .btn-custom-red {
+                        background-color: #dc3545 !important;
+                        color: white !important;
+                        border: 2px solid #dc3545 !important;
+                        font-weight: 600 !important;
+                        border-radius: 8px !important;
+                        padding: 8px 20px !important;
+                        transition: all 0.3s ease;
+                    }
+                    .btn-custom-red:hover {
+                        background-color: #bb2d3b !important;
+                        border-color: #bb2d3b !important;
+                    }
+
+                    /* 3. Logged-in Profile Button (Outline Style to differentiate) */
+                    .btn-user-profile {
+                        background-color: transparent !important;
+                        color: #dc3545 !important;
+                        border: 2px solid #dc3545 !important;
+                        font-weight: 600 !important;
+                        border-radius: 8px !important;
+                        padding: 8px 20px !important;
+                        transition: all 0.3s ease;
+                    }
+                    .btn-user-profile:hover {
+                        background-color: #fff5f5 !important; /* Very light red tint */
+                        color: #bb2d3b !important;
+                    }
+                    .btn-user-profile i {
+                        color: #dc3545 !important;
+                    }
+                </style>
+                
+                <nav class="navbar navbar-expand-lg navbar-light shadow-sm bg-white">
+                    <div class="container">
+                        <a class="navbar-brand" href="/">
+                            <img src="/web/image/website/1/logo" style="height:50px" alt="Logo"/>
+                        </a>
+
+                        <ul class="navbar-nav mx-auto gap-4 custom-nav">
+                            <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/slides">Courses</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/jobs">Jobs</a></li>
+                            <li class="nav-item"><a class="nav-link" href="/about-us">About Us</a></li>
+                        </ul>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <t t-if="request.env.user._is_public()">
+                                <a href="/web/login" class="btn btn-custom-red">Login</a>
+                                <a href="/web/signup" class="btn btn-custom-red">Sign Up</a>
+                            </t>
+                            <t t-else="">
+                                <a href="/my/home" class="btn btn-user-profile">
+                                    <i class="fa fa-user-circle me-2"/>
+                                    <t t-esc="request.env.user.name"/>
+                                </a>
+                                <a href="/web/session/logout?redirect=/" class="btn btn-custom-red">Logout</a>
+                            </t>
+                        </div>
+                    </div>
+                </nav>
+            </header>
+        </xpath>
+    </template>
+</odoo>

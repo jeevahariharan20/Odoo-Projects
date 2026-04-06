@@ -1,0 +1,33 @@
+/* Rounded circular progress bar */
+
+.circle-progress {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background:
+        conic-gradient(
+            #875A7B calc(var(--value) * 1%),
+            #e6e6e6 0
+        );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    position: relative;
+}
+
+.circle-progress::before {
+    content: "";
+    width: 90px;
+    height: 90px;
+    background: #ffffff;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.circle-progress span {
+    position: relative;
+    font-size: 24px;
+    font-weight: 600;
+    color: #875A7B;
+}

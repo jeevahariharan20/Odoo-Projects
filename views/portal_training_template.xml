@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="portal_my_training_schedule">
+        <t t-call="portal.portal_layout">
+            <t t-set="title">My Training Schedule</t>
+
+            <div class="container mt-4">
+
+                <h3 class="mb-3">
+                    My Training Schedule
+                    <t t-if="batch">
+                        <small class="text-muted">
+                            (<t t-esc="batch.name"/>)
+                        </small>
+                    </t>
+                </h3>
+
+                <t t-if="sessions">
+                    <table class="table table-bordered table-hover mt-3">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Session</th>
+                                <th>Trainer</th>
+                                <th>Start</th>
+                                <th>End</th>
+                                <th>Mode</th>
+                                <th>Link / Location</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <t t-foreach="sessions" t-as="s">
+                                <t t-set="att"
+                                   t-value="request.env['lms.attendance'].sudo().search([
+                                       ('session_id', '=', s.id),
+                                       ('partner_id', '=', request.env.user.partner_id.id)
+                                   ], limit=1)"/>
+
+                                <tr>
+                                    <td t-esc="s.name"/>
+                                    <td>
+                                        <t t-if="s.trainer_id and s.trainer_id.employee_id">
+                                            <t t-esc="s.trainer_id.employee_id.name"/>
+                                        </t>
+                                        <t t-else="">—</t>
+                                    </td>
+
+                                    <td t-esc="s.start_datetime"/>
+                                    <td t-esc="s.end_datetime"/>
+                                    <td t-esc="s.training_mode"/>
+
+                                    <td>
+                                        <t t-if="s.meeting_link">
+                                            <a t-att-href="s.meeting_link" target="_blank">
+                                                Join
+                                            </a>
+                                        </t>
+                                        <t t-else="">-</t>
+                                    </td>
+
+                                    <td>
+                                        <t t-if="att">
+                                            <span t-esc="att.status"/>
+                                        </t>
+                                        <t t-else="">
+                                            Not Marked
+                                        </t>
+                                    </td>
+
+                                    <td>
+                                        <t t-if="att and not att.check_in_time">
+                                            <a t-att-href="'/my/session/checkin/%s' % att.id"
+                                               class="btn btn-success btn-sm">
+                                                Check-In
+                                            </a>
+                                        </t>
+                                        <t t-else="">
+                                            <span class="text-muted">—</span>
+                                        </t>
+                                    </td>
+
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </t>
+
+                <t t-else="">
+                    <div class="alert alert-info mt-4">
+                        No training sessions scheduled yet.
+                    </div>
+                </t>
+
+            </div>
+        </t>
+    </template>
+
+</odoo>

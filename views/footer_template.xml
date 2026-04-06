@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="custom_academy_footer" inherit_id="website.layout" name="Academy Main Footer">
+        <xpath expr="//div[@id='footer']" position="replace">
+            <div id="footer" class="oe_structure oe_structure_solo academy-main-footer">
+                <section class="pt-5 pb-4">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-4 mb-4">
+                                <h4 class="footer-title">msubbu <span class="text-red">academy</span></h4>
+                                <p class="footer-text mt-3">Empowering students with industry-ready skills and expert-led training programs.</p>
+                                <div class="social-icons-row mt-4">
+                                    <a href="#" class="social-circle"><i class="fa fa-facebook"/></a>
+                                    <a href="#" class="social-circle"><i class="fa fa-instagram"/></a>
+                                    <a href="#" class="social-circle"><i class="fa fa-linkedin"/></a>
+                                    <a href="#" class="social-circle"><i class="fa fa-youtube-play"/></a>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-4 mb-4 text-center">
+                                <h5 class="footer-subtitle">Useful Links</h5>
+                                <ul class="list-unstyled mt-3">
+                                    <li><a href="/" class="footer-link">Home</a></li>
+                                    <li><a href="/courses" class="footer-link">Courses</a></li>
+                                    <li><a href="/aboutus" class="footer-link">About Us</a></li>
+                                    <li><a href="/contactus" class="footer-link">Contact Us</a></li>
+                                </ul>
+                            </div>
+
+                            <div class="col-lg-4 mb-4">
+                                <h5 class="footer-subtitle">Get in Touch</h5>
+                                <p class="footer-text mt-3"><i class="fa fa-envelope text-red me-2"/> info@msubbuacademy.com</p>
+                                <p class="footer-text"><i class="fa fa-phone text-red me-2"/> +91 98765 43210</p>
+                                <div class="red-divider-small mt-3"></div>
+                            </div>
+                        </div>
+                        
+                        <hr class="footer-hr"/>
+                        
+                        <div class="row align-items-center">
+                            <div class="col-md-12 text-center">
+                                <p class="copyright-text mb-0">
+                                    &amp;copy; 2026 <span class="text-red fw-bold">msubbu academy</span>. All Rights Reserved.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </xpath>
+    </template>
+    <template id="remove_default_copyright" inherit_id="website.layout">
+        
+        <xpath expr="//div[hasclass('o_footer_copyright')]" position="replace">
+            </xpath>
+
+    </template>
+</odoo>

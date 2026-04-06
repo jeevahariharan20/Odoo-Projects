@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="course_join_inherit_enrollment_fee" model="ir.ui.view">
+        <field name="name">website_slides.course_join.enrollment_fee</field>
+        <field name="inherit_id" ref="website_slides.course_join"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//div[hasclass('o_wslides_js_course_join')]" position="inside">
+
+                <style>
+                    .o_wslides_js_course_join_link{
+                        display: none !important;
+                    }
+                </style>
+
+                <div class="flex-grow-1 d-grid" t-if="not channel.is_member">
+                    <a role="button"
+                       class="btn btn-primary"
+                       t-att-href="'/course/register?course_id=%s' % channel.id">
+                        Join Course
+                    </a>
+                </div>
+
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

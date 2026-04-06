@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="website_success"
+              name="Course Registration Success">
+
+        <t t-call="website.layout">
+            <section class="container my-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-7 text-center">
+
+                        <div class="card shadow-sm p-5 border-0">
+                            <div class="mb-4">
+                                <i class="fa fa-check-circle text-success"
+                                   style="font-size:64px;"></i>
+                            </div>
+
+                            <h2 class="mb-3">
+                                Application Submitted Successfully
+                            </h2>
+
+                            <p class="lead text-muted">
+                                Thank you for applying to our training program.
+                            </p>
+
+                            <p>
+                                After review, we will send the
+                                <strong>payment link shortly</strong>
+                                to your registered email address.
+                            </p>
+
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </t>
+    </template>
+</odoo>

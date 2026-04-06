@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="custom_login_template" inherit_id="web.login" name="Academy Login UI">
+        
+        <xpath expr="//div[hasclass('field-login')]/label" position="replace">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <label for="login" class="login-label-thin mb-0">Email or Phone Number</label>
+                <owl-component t-if="not login" name="web.user_switch" class="red-link small-text"/>
+            </div>
+        </xpath>
+
+        <xpath expr="//input[@id='login']" position="attributes">
+            <attribute name="placeholder">Enter email or phone number</attribute>
+            <attribute name="class">form-control academy-input</attribute>
+        </xpath>
+
+        <xpath expr="//label[@for='password']" position="replace">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <label for="password" class="login-label-thin mb-0">Password</label>
+                <t t-if="request.env['ir.config_parameter'].sudo().get_param('auth_signup.reset_password')">
+                    <a t-attf-href="/web/reset_password?{{ keep_query() }}" class="red-link small-text">Reset Password</a>
+                </t>
+            </div>
+        </xpath>
+
+        <xpath expr="//input[@id='password']" position="attributes">
+            <attribute name="class">form-control academy-input</attribute>
+        </xpath>
+
+        <xpath expr="//form" position="attributes">
+            <attribute name="class">oe_login_form academy-login-card shadow-lg</attribute>
+        </xpath>
+
+        <xpath expr="//form/input[@name='csrf_token']" position="after">
+            <div class="text-center mb-4">
+                <h2 class="welcome-text">Sign <span class="text-red">In</span></h2>
+                <div class="red-divider mx-auto"></div>
+                <p class="subtitle-text">Enter your credentials to access your account</p>
+            </div>
+        </xpath>
+
+        <xpath expr="//t[@t-if='debug']" position="replace"/>
+        <xpath expr="//div[hasclass('o_login_auth')]" position="replace"/>
+
+        <xpath expr="//button[@type='submit'][not(@name)]" position="attributes">
+            <attribute name="class">btn btn-red-login w-100 mb-1</attribute>
+        </xpath>
+
+    </template>
+</odoo>

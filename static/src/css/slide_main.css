@@ -1,0 +1,41 @@
+
+.o_wslides_lesson_header, 
+.o_record_cover_container {
+    background-color: #dc3545 !important;
+    background-image: none !important;
+}
+
+.o_record_cover_filter {
+    display: none !important;
+}
+
+.o_wslides_lesson_main {
+    background-color: #f8f9fa !important;
+    padding-top: 30px;
+}
+
+
+#o_wslides_lesson_main_content {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05) !important;
+    border: 1px solid #e9ecef !important;
+    overflow: hidden;
+}
+
+
+.o_wslides_lesson_aside {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    padding: 1.5rem !important;
+}
+
+
+.o_wslides_course_nav .breadcrumb-item a {
+    color: rgba(255,255,255,0.8) !important;
+}
+
+.o_wslides_course_nav .breadcrumb-item.active {
+    color: #ffffff !important;
+    font-weight: bold;
+}

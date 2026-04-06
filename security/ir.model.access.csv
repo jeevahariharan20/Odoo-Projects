@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_lms_student_admin,lms.student.admin,model_lms_student,group_lms_admin,1,1,1,1
+access_lms_trainer_admin,lms.trainer.admin,model_lms_trainer,group_lms_admin,1,1,1,1
+access_lms_batch_admin,lms.batch.admin,model_lms_batch,group_lms_admin,1,1,1,1
+access_lms_batch_session_admin,lms.batch.session.admin,model_lms_batch_session,group_lms_admin,1,1,1,1
+access_lms_attendance_admin,lms.attendance.admin,model_lms_attendance,group_lms_admin,1,1,1,1
+access_lms_student_trainer,lms.student.trainer,model_lms_student,group_lms_trainer,1,0,0,0
+access_lms_trainer_trainer,lms.trainer.trainer,model_lms_trainer,group_lms_trainer,1,1,0,0
+access_lms_batch_trainer,lms.batch.trainer,model_lms_batch,group_lms_trainer,1,0,0,0
+access_hr_employee_trainer,hr.employee.trainer,hr.model_hr_employee,group_lms_trainer,1,0,0,0
+access_hr_attendance_trainer,hr.attendance.trainer,hr_attendance.model_hr_attendance,group_lms_trainer,1,1,1,0
+access_lms_trainer_portal,lms.trainer.portal,model_lms_trainer,group_lms_trainer_portal,1,0,0,0

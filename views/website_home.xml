@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="website_home" name="Academy Home">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                
+                <section class="academy-hero d-flex align-items-center py-5">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6 hero-content">
+                                <h1 class="display-3 fw-bold mb-0">
+                                    Learn. Grow.
+                                </h1>
+                                <h1 class="display-3 fw-bold text-red mb-3">
+                                    Succeed.
+                                </h1>
+                                <h3 class="hero-subtitle text-muted fw-light mb-4">
+                                    Upgrade your skills today
+                                </h3>
+                                <p class="lead text-dark mb-5 opacity-75">
+                                    Professional online training programs designed by 
+                                    <strong>msubbu academy</strong> to help you upgrade your career.
+                                </p>
+                                <div class="hero-actions">
+                                    <a href="/slides" class="btn-red-main">
+                                        Explore Courses
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 d-none d-lg-block">
+                                <div class="hero-image-wrapper">
+                                    <img src="/training_academy/static/src/img/chemistry_formula.jpg" 
+                                         class="img-fluid shadow-lg rounded-4 border" 
+                                         alt="Chemistry Learning"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="academy-courses py-5 bg-white">
+                    <div class="container">
+                        <div class="section-header d-flex justify-content-between align-items-end mb-5">
+                            <div>
+                                <h2 class="fw-bold h1">Our Most <span class="text-red">Popular Courses</span></h2>
+                                <div class="red-line"></div>
+                            </div>
+                            <a href="/slides" class="link-more-red fw-bold">
+                                View All Courses <i class="fa fa-long-arrow-right ms-2"/>
+                            </a>
+                        </div>
+
+                        <div class="row">
+                            <t t-foreach="courses" t-as="course">
+                                <div class="col-md-6 col-lg-4 mb-4">
+                                    <div class="course-card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                                        <div class="course-img-wrapper position-relative">
+                                            <img t-if="course.image_1920"
+                                                 t-att-src="'/web/image/slide.channel/%s/image_1920' % course.id"
+                                                 class="img-fluid w-100" style="height: 220px; object-fit: cover;"/>
+                                            <div class="course-badge">Course</div>
+                                        </div>
+
+                                        <div class="course-body p-4">
+                                            <h4 class="fw-bold text-dark mb-2" t-esc="course.name"/>
+                                            <p class="text-muted small mb-0 line-clamp-2" t-esc="course.description"/>
+                                        </div>
+                                        
+                                        <div class="course-footer p-4 pt-0">
+                                            <a t-att-href="'/slides/%s' % slug(course)" 
+                                               class="btn btn-outline-red w-100 fw-bold">
+                                                Learn More
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+</odoo>

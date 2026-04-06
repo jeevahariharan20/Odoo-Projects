@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="custom_signup_layout" inherit_id="auth_signup.signup" name="Academy Signup Design">
+        <xpath expr="//form" position="attributes">
+            <attribute name="class">oe_signup_form academy-login-card shadow-lg</attribute>
+        </xpath>
+
+        <xpath expr="//form/input[@name='csrf_token']" position="after">
+            <div class="text-center mb-4">
+                <h2 class="welcome-text">Create <span class="text-red">Account</span></h2>
+                <div class="red-divider mx-auto"></div>
+                <p class="subtitle-text">Join the academy to start your journey</p>
+            </div>
+        </xpath>
+
+        <xpath expr="//button[@type='submit']" position="attributes">
+            <attribute name="class">btn btn-red-login w-100 mb-2</attribute>
+        </xpath>
+
+        <xpath expr="//div[hasclass('o_login_auth')]" position="replace"/>
+    </template>
+
+    <template id="custom_signup_fields" inherit_id="auth_signup.fields">
+        <xpath expr="//div[contains(@class,'field-name')]" position="replace"/>
+
+        <xpath expr="//div[contains(@class,'field-login')]" position="before">
+            <div class="mb-3 field-name">
+                <label for="name" class="login-label-thin">Your Name</label>
+                <input type="text" name="name" t-att-value="name" id="name" 
+                       class="form-control academy-input" placeholder="e.g. John Doe" required="required"/>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[contains(@class,'field-login')]" position="after">
+            <div class="mb-3 field-phone">
+                <label class="login-label-thin">Phone Number</label>
+                <div class="d-flex gap-2">
+                    <select name="country_code" class="form-select w-25 academy-input" required="required">
+                        <option value="+91">+91</option>
+                        <option value="+1">+1</option>
+                        <option value="+44">+44</option>
+                    </select>
+                    <input type="text" name="phone" t-att-value="phone" 
+                           class="form-control academy-input" maxlength="10" 
+                           pattern="[0-9]{10}" placeholder="10 digit phone" required="required"/>
+                </div>
+            </div>
+        </xpath>
+
+        <xpath expr="//label[@for='login']" position="attributes">
+            <attribute name="class">login-label-thin</attribute>
+        </xpath>
+        <xpath expr="//input[@id='login']" position="attributes">
+            <attribute name="class">form-control academy-input</attribute>
+        </xpath>
+        <xpath expr="//label[@for='password']" position="attributes">
+            <attribute name="class">login-label-thin</attribute>
+        </xpath>
+        <xpath expr="//input[@id='password']" position="attributes">
+            <attribute name="class">form-control academy-input</attribute>
+        </xpath>
+        <xpath expr="//label[@for='confirm_password']" position="attributes">
+            <attribute name="class">login-label-thin</attribute>
+        </xpath>
+        <xpath expr="//input[@id='confirm_password']" position="attributes">
+            <attribute name="class">form-control academy-input</attribute>
+        </xpath>
+    </template>
+</odoo>

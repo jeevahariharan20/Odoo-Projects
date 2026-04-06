@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="course_assignment_upload_force"
+            model="ir.ui.view">
+
+        <field name="name">course.assignment.upload.force</field>
+        <field name="inherit_id"
+               ref="training_academy.course_main_full_ui"/>
+
+        <field name="arch" type="xml">
+            <xpath expr="//div[contains(@class,'tab-content')]//div[@id='home']/div[@class='ac_card']"
+                   position="after">
+
+                <div class="ac_assignment_card mt-4"
+                     t-if="channel.is_member">
+
+                    <h5 class="mb-3">Upload Assignment</h5>
+
+                    <form action="/lms/upload/assignment"
+                          method="post"
+                          enctype="multipart/form-data">
+
+                        <input type="hidden"
+                               name="channel_id"
+                               t-att-value="channel.id"/>
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               t-att-value="request.csrf_token()"/>
+
+                        <input type="file"
+                               name="assignment_file"
+                               accept="application/pdf"
+                               required="required"
+                               class="form-control mb-3"/>
+
+                        <button type="submit"
+                                class="btn btn-danger">
+                            Upload Assignment
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </xpath>
+
+        </field>
+
+    </record>
+
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="survey_question_form_lms" model="ir.ui.view">
+        <field name="name">survey.question.form.lms</field>
+        <field name="model">survey.question</field>
+        <field name="inherit_id" ref="survey.survey_question_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//group" position="inside">
+                <group string="Assessment Details">
+                    <field name="difficulty"/>
+                    <field name="skill_tag"/>
+                    <field name="weight"/>
+                </group>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

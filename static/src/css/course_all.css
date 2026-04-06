@@ -1,0 +1,129 @@
+.modern-courses-page {
+    background: #f9fafb;
+}
+
+.modern-hero {
+    background:
+      linear-gradient(rgba(185,28,28,0.70),
+                      rgba(220,38,38,0.70)),
+      url('/training_academy/static/src/img/banner.jpg');
+
+    background-size: cover;
+    background-position: center;
+
+    padding: 120px 0;
+    color: #fff;
+}
+
+.modern-hero h1 {
+    font-size: 50px;
+    font-weight: 700;
+}
+
+.modern-hero p {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+
+.modern-search {
+    margin-top: 30px;
+    max-width: 700px;
+}
+
+
+.modern-filter-bar {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 18px 22px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+    margin-top: -35px;
+
+    display: flex;
+    justify-content: center; 
+}
+
+
+.filter-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+    align-items: center;
+    justify-content: center; 
+}
+
+
+.filter-link {
+    color: #1f2933;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-link i {
+    color: #dc2626;
+}
+
+
+.dropdown-menu {
+    border-radius: 12px;
+    padding: 8px 0;
+}
+
+.dropdown-item {
+    cursor: pointer;
+}
+
+.dropdown-item.active {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+
+.clear-filters-btn {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-left: 0; 
+}
+
+.clear-filters-btn:hover {
+    background: #b91c1c;
+    color: #ffffff;
+}
+
+
+.modern-grid {
+    margin-top: 40px;
+}
+
+
+.o_wslides_course_card {
+    border-radius: 16px !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.o_wslides_course_card:hover {
+    transform: translateY(-6px);
+}
+
+
+@media (max-width: 768px) {
+
+    .filter-items {
+        gap: 14px;
+    }
+
+}

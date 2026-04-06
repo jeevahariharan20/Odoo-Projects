@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="slide_main_red_hero_final" inherit_id="website_slides.slide_main">
+        <xpath expr="//div[@id='wrap']" position="inside">
+            <style>
+               
+                /* This hides the breadcrumbs and search bar without triggering a ParseError */
+                .o_wslides_course_nav {
+                    display: none !important;
+                }
+
+                .o_record_cover_container, .o_wslides_lesson_header {
+                    background-color: #dc3545 !important;
+                    background-image: none !important;
+                }
+                .o_record_cover_filter {
+                    display: none !important;
+                }
+                .o_wslides_lesson_header_container h2 a, 
+                .o_wslides_lesson_header_container .text-white-50,
+                .o_wslides_lesson_header_container .o_wslides_progress_percentage {
+                    color: #ffffff !important;
+                }
+                .o_wslides_lesson_header_container .progress {
+                    background-color: rgba(255,255,255,0.2) !important;
+                    height: 10px;
+                }
+                .o_wslides_lesson_header_container .progress-bar {
+                    background-color: #ffffff !important;
+                }
+
+                .o_wslides_lesson_aside_list_link i, 
+                .o_wslides_lesson_aside_list_link span.fa {
+                    color: #dc3545 !important; 
+                }
+                
+                .o_wslides_lesson_aside_list_link.active i,
+                .o_wslides_lesson_aside_list_link.active span.fa {
+                    color: #ffffff !important;
+                }
+
+                #collapse_slide_aside {
+                    background: #ffffff !important;
+                    border-radius: 12px !important;
+                    padding: 10px !important;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+                }
+                
+                .o_wslides_lesson_aside_list_link {
+                    border-radius: 8px !important;
+                    margin-bottom: 5px !important;
+                    padding: 10px !important;
+                }
+
+                .o_wslides_lesson_aside_list_link.active {
+                    background-color: #dc3545 !important;
+                    color: #ffffff !important;
+                }
+
+                .btn-light, .o_wslides_navigation_next, .btn-primary {
+                    border-radius: 8px !important;
+                }
+                .nav-tabs .nav-link.active {
+                    color: #dc3545 !important;
+                    border-bottom: 3px solid #dc3545 !important;
+                }
+                #quiz_container .btn-primary {
+                    background-color: #dc3545 !important;
+                    border-radius: 50px !important;
+                }
+                
+                /* Icon colors for Like/Dislike */
+                .o_wslides_js_slide_like_me i {
+                    color: #dc3545 !important;
+                }
+            </style>
+        </xpath>
+    </template>
+</odoo>

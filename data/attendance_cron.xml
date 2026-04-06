@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="ir_cron_attendance_compliance_alert" model="ir.cron">
+        <field name="name">Student Attendance Compliance Alert</field>
+        <field name="model_id" ref="training_academy.model_lms_student"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_attendance_compliance_alert()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+
+</odoo>

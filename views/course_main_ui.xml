@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="course_main_full_ui" inherit_id="website_slides.course_main">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <section class="ac_hero">
+                <div class="ac_hero_bg" t-att-style="'background-image:url(/web/image/slide.channel/%s/image_1920)' % channel.id"/>
+                <div class="ac_hero_overlay"></div>
+                <div class="container text-center ac_hero_content">
+                    <h1 t-field="channel.name"/>
+                    <p t-field="channel.description"/>
+                </div>
+            </section>
+
+            <section class="ac_main py-5">
+                <div class="container">
+                    <div class="row g-4">
+                        <div class="col-lg-3">
+                            <div class="ac_card sticky-top" style="top:120px;">
+                                <t t-call="website_slides.course_sidebar"/>
+                            </div>
+                        </div>
+                        <div class="col-lg-9">
+                            <div class="ac_tabs mb-4">
+                                <a class="ac_tab active" data-bs-toggle="pill" href="#home" id="tab_home">Course</a>
+                                <a t-if="channel.allow_comment" class="ac_tab" data-bs-toggle="pill" href="#review" id="tab_review">Reviews</a>
+                            </div>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="home">
+                                    <div class="ac_card">
+                                        <t t-if="channel.channel_type == 'training'" t-call="website_slides.course_slides_list"/>
+                                        <t t-else="" t-call="website_slides.course_slides_cards"/>
+                                    </div>
+                                </div>
+                                <div t-if="channel.allow_comment" class="tab-pane fade" id="review">
+                                    <div class="ac_card">
+                                        <t t-call="portal.message_thread">
+                                            <t t-set="object" t-value="channel"/>
+                                            <t t-set="display_rating" t-value="True"/>
+                                            <t t-set="disable_composer" t-value="True"/>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <script type="text/javascript">
+                document.addEventListener('click', function (event) {
+                    if (event.target.classList.contains('ac_tab')) {
+                        const tab = event.target;
+                        const targetSelector = tab.getAttribute('href');
+                        const targetPane = document.querySelector(targetSelector);
+
+                        if (tab.classList.contains('active') &amp;&amp; targetPane.classList.contains('show')) {
+                            setTimeout(() => {
+                                tab.classList.remove('active');
+                                targetPane.classList.remove('show', 'active');
+                            }, 10);
+                        }
+                    }
+                }, true);
+            </script>
+        </xpath>
+    </template>
+
+    <template id="course_sidebar_modern_ui" inherit_id="website_slides.course_sidebar">
+        <xpath expr="//div[contains(@class,'o_wslides_course_sidebar')]" position="replace">
+            <div class="ac_sidebar_card">
+                <div class="text-center mb-3">
+                    <img t-att-src="'/web/image/slide.channel/%s/image_512' % channel.id" class="img-fluid rounded"/>
+                </div>
+                <div class="text-center mb-3" t-if="not channel.is_member">
+                    <a class="btn btn-danger w-100" t-att-href="'/course/register?course_id=%s' % channel.id">
+                        Join Course
+                    </a>
+                </div>
+
+                <div t-if="channel.is_member" class="ac_status_box mb-3 p-2 border rounded">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <img t-att-src="'/web/image/res.users/%s/avatar_128' % request.env.user.id" 
+                                 class="rounded-circle me-2" style="width:24px; height:24px; object-fit: cover;"/>
+                            <span class="small fw-bold">You're enrolled</span>
+                        </div>
+                        <i class="fa fa-check-circle text-success"></i>
+                    </div>
+                </div>
+
+                <div class="ac_sidebar_details">
+                    <div class="ac_sidebar_row d-flex justify-content-between py-2 border-bottom">
+                        <span class="fw-bold text-dark small">Responsible</span>
+                        <span class="text-muted small text-end" t-field="channel.user_id"/>
+                    </div>
+                    <div class="ac_sidebar_row d-flex justify-content-between py-2 border-bottom">
+                        <span class="fw-bold text-dark small">Last Update</span>
+                        <span class="text-muted small text-end" t-field="channel.write_date" t-options='{"widget": "date"}'/>
+                    </div>
+                    <div class="ac_sidebar_row d-flex justify-content-between py-2">
+                        <span class="fw-bold text-dark small">Members</span>
+                        <span class="text-muted small text-end" t-field="channel.members_count"/>
+                    </div>
+                </div>
+
+                <div class="text-center py-2 border-top border-bottom my-3">
+                    <a href="#" class="text-dark small fw-bold"><i class="fa fa-share-alt me-1"/> Share</a>
+                </div>
+
+                <t t-set="enrollment" t-value="request.env['slide.channel.partner'].sudo().search([('channel_id','=',channel.id),('partner_id','=',request.env.user.partner_id.id)], limit=1)"/>
+                <t t-set="percent" t-value="int(enrollment.completion or 0)"/>
+
+                <div class="ac_progress_wrapper text-center">
+                    <div class="circle-progress" t-att-style="'--value:%s;' % percent">
+                        <span><t t-esc="percent"/>%</span>
+                    </div>
+                    <div class="small text-muted mt-2">Learning Progress</div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

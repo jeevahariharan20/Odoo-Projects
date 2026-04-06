@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_batch_session_tree" model="ir.ui.view">
+        <field name="name">lms.batch.session.tree</field>
+        <field name="model">lms.batch.session</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="batch_id"/>
+                <field name="trainer_id"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <field name="session_type"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_batch_session_form" model="ir.ui.view">
+        <field name="name">lms.batch.session.form</field>
+        <field name="model">lms.batch.session</field>
+        <field name="arch" type="xml">
+            <form string="Training Session">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="batch_id"/>
+                            <field name="trainer_id"/>
+                            <field name="session_type"/>
+                        </group>
+                        <group>
+                            <field name="start_datetime"/>
+                            <field name="end_datetime"/>
+                            <field name="training_mode"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="meeting_link"/>
+                        <field name="description"/>
+                    </group>
+
+                    <separator string="Attendance"/>
+
+                    <field name="attendance_ids">
+                        <list editable="bottom">
+                            <field name="student_id"/>
+                            <field name="status"/>
+                            <field name="check_in_time"/>
+                            <field name="check_out_time"/>
+                            <field name="remarks"/>
+                        </list>
+                    </field>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_batch_session_calendar" model="ir.ui.view">
+        <field name="name">lms.batch.session.calendar</field>
+        <field name="model">lms.batch.session</field>
+        <field name="arch" type="xml">
+            <calendar
+                string="Training Schedule"
+                date_start="start_datetime"
+                date_stop="end_datetime"
+                color="trainer_id">
+                <field name="name"/>
+                <field name="batch_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="action_batch_session" model="ir.actions.act_window">
+        <field name="name">Training Schedule</field>
+        <field name="res_model">lms.batch.session</field>
+        <field name="view_mode">calendar,list,form</field>
+    </record>
+
+</odoo>

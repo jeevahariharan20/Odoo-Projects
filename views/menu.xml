@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="menu_lms_root"
+                  name="Training Academy"
+                  sequence="10"/>
+
+        <menuitem id="menu_lms_academics"
+                  name="Academics"
+                  parent="menu_lms_root"
+                  sequence="20"/>              
+
+        <menuitem id="menu_lms_students"
+                  name="Students"
+                  parent="menu_lms_academics"
+                  action="lms_student_action"
+                  sequence="10"/>
+
+        <menuitem id="menu_lms_trainers"
+                  name="Trainers"
+                  parent="menu_lms_academics"
+                  action="lms_trainer_action"
+                  sequence="20"/>
+
+
+            <menuitem id="menu_lms_batches"
+                    name="Batches"
+                    parent="menu_lms_academics"
+                    action="action_lms_batch"
+                    sequence="30"/>
+
+            <menuitem id="menu_lms_training_schedule"
+                      name="Training Schedule"
+                      parent="menu_lms_academics"
+                      action="action_batch_session"
+                      sequence="40"/>        
+
+    </data>
+</odoo>

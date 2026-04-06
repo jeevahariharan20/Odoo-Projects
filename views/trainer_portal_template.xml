@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="portal_trainer_dashboard">
+        <t t-call="portal.portal_layout">
+            <t t-set="title">Trainer Dashboard</t>
+
+            <div class="container mt-4">
+                <h3>
+                    Welcome,
+                    <t t-esc="trainer and trainer.employee_id.name or ''"/>
+                </h3>
+
+                <h5 class="mt-4">Assigned Batches</h5>
+
+                <table class="table table-bordered mt-2">
+                    <thead>
+                        <tr>
+                            <th>Batch</th>
+                            <th>Course</th>
+                            <th>Students</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="batches" t-as="batch">
+                            <tr>
+                                <td t-esc="batch.name"/>
+                                <td t-esc="batch.course_id.name"/>
+                                <td t-esc="len(batch.student_ids)"/>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+            </div>
+        </t>
+    </template>
+
+</odoo>

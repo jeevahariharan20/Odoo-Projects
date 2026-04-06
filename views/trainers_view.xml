@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="lms_trainer_tree_view" model="ir.ui.view">
+        <field name="name">lms.trainer.tree</field>
+        <field name="model">lms.trainer</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="department"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="course_count"/>
+                <field name="student_count"/>
+
+            </list>
+        </field>
+    </record>
+
+
+    <record id="lms_trainer_form_view" model="ir.ui.view">
+        <field name="name">lms.trainer.form</field>
+        <field name="model">lms.trainer</field>
+        <field name="arch" type="xml">
+            <form string="Trainer">
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+
+                        <button name="action_view_students"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-users">
+                            <field name="student_count"
+                                   widget="statinfo"/>
+                        </button>
+
+                        <button name="action_view_courses"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-book">
+                            <field name="course_count"
+                                   widget="statinfo"/>
+                        </button>
+
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="email" readonly="1"/>
+                            <field name="phone" readonly="1"/>
+                        </group>
+
+                        <group>
+                            <field name="department"/>
+                            <field name="qualification"/>
+                        </group>
+                    </group>
+
+                    <group string="Assigned Batches">
+                        <field name="batch_ids"
+                               widget="many2many_tags"/>
+                    </group>
+
+                
+                    <group string="Courses (Derived From Batches)">
+                        <field name="course_ids"
+                               widget="many2many_tags"
+                               readonly="1"/>
+                    </group>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+
+    <record id="lms_trainer_action" model="ir.actions.act_window">
+        <field name="name">Trainers</field>
+        <field name="res_model">lms.trainer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

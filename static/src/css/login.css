@@ -1,0 +1,61 @@
+
+.mt-2.text-center a[href*="/web/signup"],
+.mt-2.text-center a {
+    color: #dc3545 !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    font-size: 0.95rem;
+}
+
+.mt-2.text-center a:hover {
+    color: #bb2d3b !important;
+    text-decoration: underline !important;
+}
+
+
+.login-label-thin {
+    font-weight: 400 !important;
+    color: #4b5563;
+    font-size: 0.95rem;
+}
+
+
+.red-link {
+    color: #dc3545 !important;
+    text-decoration: none !important;
+}
+
+.small-text { font-size: 0.85rem; }
+
+
+.welcome-text {
+    font-size: 2.6rem;
+    font-weight: 900 !important;
+}
+
+.text-red { color: #dc3545 !important; }
+
+.academy-login-card {
+    max-width: 440px;
+    margin: auto;
+    padding: 3.5rem 2.5rem !important;
+    background: #ffffff;
+    border-radius: 20px !important;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05) !important;
+}
+
+.btn-red-login {
+    background-color: #dc3545 !important;
+    color: white !important;
+    font-weight: 700 !important;
+    padding: 14px !important;
+    border-radius: 10px !important;
+    border: none !important;
+}
+
+.red-divider {
+    width: 40px;
+    height: 4px;
+    background: #dc3545;
+    margin: 0 auto 15px;
+}

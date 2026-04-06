@@ -1,0 +1,114 @@
+<odoo>
+    <template id="courses_all_modern" inherit_id="website_slides.courses_all">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="modern-courses-page">
+
+                <section class="modern-hero">
+                    <div class="container text-center">
+                        <t t-if="search_my">
+                            <h1>My Courses</h1>
+                        </t>
+                        <t t-elif="search_slide_category == 'certification'">
+                            <h1>Certifications</h1>
+                        </t>
+                        <t t-else="">
+                            <h1>All Courses</h1>
+                        </t>
+                        <p>
+                            Browse our collection of online courses and start
+                            learning new skills today!
+                        </p>
+
+                        <t t-call="website.website_search_box_input">
+                            <t t-set="_form_classes" t-valuef="modern-search mx-auto"/>
+                            <t t-set="search_type" t-valuef="slides"/>
+                            <t t-set="display_description" t-valuef="true"/>
+                            <t t-set="display_detail" t-valuef="false"/>
+                            <t t-set="placeholder">Search for courses...</t>
+                            <t t-set="search" t-value="original_search or search_term"/>
+                            <input t-if="search_my" type="hidden" name="my" t-att-value="1"/>
+                            <input t-if="search_slide_category" type="hidden" name="slide_category" t-att-value="search_slide_category"/>
+                            <input type="hidden" name="prevent_redirect" value="True"/>
+                        </t>
+                    </div>
+                </section>
+
+                <div class="container mt-4">
+                    <nav class="modern-filter-bar">
+                        <t t-set="search_tag_groups" t-value="search_tags.mapped('group_id')"/>
+
+                        <div class="filter-items">
+                            <t t-foreach="tag_groups" t-as="tag_group">
+                                <t t-set="group_frontend_tags" t-value="tag_group.tag_ids.filtered(lambda tag: tag.color)"/>
+
+                                <div class="dropdown nav-item filter-item" t-if="group_frontend_tags">
+                                    <a class="filter-link dropdown-toggle" data-bs-toggle="dropdown" href="#">
+                                        
+                                        <t t-if="tag_group.name == 'Your Level'">
+                                            <i class="fa fa-signal"/>
+                                        </t>
+                                        <t t-elif="tag_group.name == 'Your Role'">
+                                            <i class="fa fa-user"/>
+                                        </t>
+                                        <t t-elif="tag_group.name == 'Tags'">
+                                            <i class="fa fa-tags"/>
+                                        </t>
+                                        <t t-else="">
+                                            <i class="fa fa-filter"/>
+                                        </t>
+
+                                        <span class="filter-label" t-att-data-default="tag_group.name">
+                                            <t t-set="active_tag_in_group" t-value="group_frontend_tags.filtered(lambda t: t in search_tags)"/>
+                                            
+                                            <t t-if="active_tag_in_group">
+                                                <t t-esc="active_tag_in_group[0].name"/>
+                                            </t>
+                                            <t t-else="">
+                                                <t t-esc="tag_group.name"/>
+                                            </t>
+                                        </span>
+                                    </a>
+
+                                    <div class="dropdown-menu">
+                                        <t t-foreach="group_frontend_tags" t-as="tag">
+                                            <span t-att-class="'dropdown-item post_link %s' % ('active' if tag in search_tags else '')"
+                                                  t-att-data-post="slide_query_url(tag=slugify_tags(search_tags.ids, toggle_tag_id=tag.id), my=search_my, search=search_term, slide_category=search_slide_category, prevent_redirect=True)"
+                                                  t-esc="tag.name"/>
+                                        </t>
+                                    </div>
+                                </div>
+                            </t>
+
+                            <t t-if="search_tags or search_my or search_term or search_slide_category">
+                                <a href="/slides/all" class="clear-filters-btn">
+                                    <i class="fa fa-times-circle"/>
+                                    Clear All
+                                </a>
+                            </t>
+                        </div>
+                    </nav>
+                </div>
+
+                <div class="container modern-grid pb-5">
+                    <div t-if="not channels and not search_term and not search_slide_category and not search_my and not search_tags">
+                        <p class="h4 text-center mt-5">No Course created yet.</p>
+                    </div>
+                    <div t-elif="search_term and not channels" class="alert alert-info mt-5">
+                        No course found matching <strong><t t-esc="search_term"/></strong>
+                    </div>
+                    <t t-else="">
+                        <div class="row">
+                            <t t-foreach="channels" t-as="channel">
+                                <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4 d-flex">
+                                    <t t-call="website_slides.course_card"/>
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </div>
+
+                <t t-call="website_slides.courses_footer"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>
